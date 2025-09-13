@@ -28,8 +28,9 @@ veteran engineer 和 AI scientist
 - Chapter 8: 机器人世界模型 - 双自回归机制
 - Chapter 9: 统一多模态架构 - AR vs 扩散vs混合模型
 - Chapter 10: 视觉自回归模型进展
-- Chapter 11: 实际应用案例 - 自动驾驶与机器人
-- Chapter 12: 未来发展方向与挑战
+- Chapter 11: 自动驾驶世界模型 - Wayve GAIA系列深度解析
+- Chapter 12: 具身AI与机器人应用
+- Chapter 13: 未来发展方向与挑战
 
 ## 论文资源管理
 **重要:** 生成相关章节时，需要参考papers 下已经下载好的论文
