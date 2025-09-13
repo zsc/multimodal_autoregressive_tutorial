@@ -39,9 +39,12 @@ papers
 │   ├── bevworld.pdf
 │   ├── deepverse_2025.pdf
 │   ├── embodied_ai_2025.pdf
+│   ├── gaia1_wayve.pdf
+│   ├── gaia2_wayve_2025.pdf
 │   ├── gemini_robotics_2025.pdf
 │   ├── humanoid_world_model.pdf
 │   ├── midas_2025.pdf
+│   ├── multimodal_llm_driving.pdf
 │   └── muvo.pdf
 ├── core
 │   ├── armor_v0.1.pdf
@@ -50,6 +53,7 @@ papers
 │   ├── unified_multimodal_survey.pdf
 │   ├── unifluid_2025.pdf
 │   ├── vargpt_2025.pdf
+│   ├── world_models_driving_survey.pdf
 │   ├── world_models_survey.pdf
 │   └── worldvla_2025.pdf
 └── technical
@@ -61,7 +65,7 @@ papers
     └── visual_autoregressive.pdf
 
 ### 原有核心论文
-- 核心论文优先下载：ARMOR v0.1, 多模态基础模型(IMU), 统一多模态综述
+- 核心论文：ARMOR v0.1, 多模态基础模型(IMU), 统一多模态综述
 - 应用论文：MUVO, BEVWorld, 人形机器人世界模型
 - 技术论文：大规模视觉编码器预训练, ACDC
 
@@ -81,3 +85,10 @@ papers
 **技术论文 (Technical 2025):**
 - 视觉基础模型作为视觉分词器 (2507.08441)
 - 连续视觉自回归生成 (2505.07812)
+
+### Wayve GAIA系列论文（自动驾驶前沿）
+**GAIA系列核心论文:**
+- GAIA-1: 自动驾驶生成式世界模型 (2309.17080)
+- GAIA-2: 可控多视角生成式世界模型 (2503.20523)
+- 自动驾驶世界模型综述 (2403.02622)
+- 多模态LLM作为驾驶世界模型 (2405.05956)

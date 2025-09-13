@@ -107,6 +107,25 @@ echo "下载 Multimodal Embodied Large Models Survey..."
 # Exploring Embodied Multimodal Large Models (2025)
 curl -L "https://arxiv.org/pdf/2502.15336.pdf" -o "papers/core/emlm_survey_2025.pdf" || echo "EMLM Survey 下载失败"
 
+# Wayve GAIA系列论文 (Wayve GAIA Series Papers)
+echo "下载Wayve GAIA系列论文..."
+
+echo "下载 GAIA-1..."
+# GAIA-1: A Generative World Model for Autonomous Driving
+curl -L "https://arxiv.org/pdf/2309.17080.pdf" -o "papers/application/gaia1_wayve.pdf" || echo "GAIA-1 下载失败"
+
+echo "下载 GAIA-2..."
+# GAIA-2: A Controllable Multi-View Generative World Model for Autonomous Driving (2025)
+curl -L "https://arxiv.org/pdf/2503.20523.pdf" -o "papers/application/gaia2_wayve_2025.pdf" || echo "GAIA-2 下载失败"
+
+echo "下载 World Models for Autonomous Driving Survey..."
+# World Models for Autonomous Driving: An Initial Survey
+curl -L "https://arxiv.org/pdf/2403.02622.pdf" -o "papers/core/world_models_driving_survey.pdf" || echo "自动驾驶世界模型综述下载失败"
+
+echo "下载 Probing Multimodal LLMs as World Models for Driving..."
+# Probing Multimodal LLMs as World Models for Driving
+curl -L "https://arxiv.org/pdf/2405.05956.pdf" -o "papers/application/multimodal_llm_driving.pdf" || echo "多模态LLM驾驶论文下载失败"
+
 # 创建论文索引文件
 echo "创建论文索引..."
 cat > papers/README.md << 'EOF'
@@ -134,6 +153,12 @@ cat > papers/README.md << 'EOF'
 - `application/midas_2025.pdf` - MIDAS: 多模态交互数字人合成
 - `application/gemini_robotics_2025.pdf` - Gemini机器人: AI进入物理世界
 - `application/embodied_ai_2025.pdf` - 具身AI智能体: 世界建模
+
+### Wayve GAIA系列论文
+- `application/gaia1_wayve.pdf` - GAIA-1: 自动驾驶生成式世界模型
+- `application/gaia2_wayve_2025.pdf` - GAIA-2: 可控多视角生成式世界模型
+- `application/multimodal_llm_driving.pdf` - 多模态LLM作为驾驶世界模型
+- `core/world_models_driving_survey.pdf` - 自动驾驶世界模型综述
 
 ## 技术论文 (Technical Papers)
 - `technical/vision_encoder_pretraining.pdf` - 大规模视觉编码器预训练
@@ -166,3 +191,4 @@ echo "- 自回归世界模型最新进展"
 echo "- 视觉自回归生成技术突破"
 echo "- 具身AI与机器人应用"
 echo "- 多模态统一架构创新"
+echo "- Wayve GAIA系列: 自动驾驶世界模型前沿"
