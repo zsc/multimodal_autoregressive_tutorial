@@ -20,3 +20,64 @@ veteran engineer 和 AI scientist
    - 每题提供提示（Hint）
    - 答案默认折叠，不包含代码
 5. **常见陷阱与错误** (Gotchas)：每章包含该主题的常见错误和调试技巧
+
+## 扩展章节规划（基于2025年最新论文）
+第六章扩展为多个前沿技术章节：
+- Chapter 6: ARMOR v0.1 - 非对称协同多模态生成
+- Chapter 7: 多模态基础模型 - 视频+IMU+文本融合
+- Chapter 8: 机器人世界模型 - 双自回归机制
+- Chapter 9: 统一多模态架构 - AR vs 扩散vs混合模型
+- Chapter 10: 视觉自回归模型进展
+- Chapter 11: 实际应用案例 - 自动驾驶与机器人
+- Chapter 12: 未来发展方向与挑战
+
+## 论文资源管理
+**重要:** 生成相关章节时，需要参考papers 下已经下载好的论文
+papers
+├── README.md
+├── application
+│   ├── bevworld.pdf
+│   ├── deepverse_2025.pdf
+│   ├── embodied_ai_2025.pdf
+│   ├── gemini_robotics_2025.pdf
+│   ├── humanoid_world_model.pdf
+│   ├── midas_2025.pdf
+│   └── muvo.pdf
+├── core
+│   ├── armor_v0.1.pdf
+│   ├── emlm_survey_2025.pdf
+│   ├── multimodal_imu.pdf
+│   ├── unified_multimodal_survey.pdf
+│   ├── unifluid_2025.pdf
+│   ├── vargpt_2025.pdf
+│   ├── world_models_survey.pdf
+│   └── worldvla_2025.pdf
+└── technical
+    ├── acdc.pdf
+    ├── continuous_var_2025.pdf
+    ├── multimodal_transformer.pdf
+    ├── vfm_tokenizer_2025.pdf
+    ├── vision_encoder_pretraining.pdf
+    └── visual_autoregressive.pdf
+
+### 原有核心论文
+- 核心论文优先下载：ARMOR v0.1, 多模态基础模型(IMU), 统一多模态综述
+- 应用论文：MUVO, BEVWorld, 人形机器人世界模型
+- 技术论文：大规模视觉编码器预训练, ACDC
+
+### 2025年最新论文（已更新）
+**核心论文 (Core 2025):**
+- WorldVLA: 自回归动作世界模型 (2506.21539)
+- VARGPT: 统一视觉自回归多模态大语言模型 (2501.12327)
+- UniFluid: 统一自回归视觉生成与理解 (2503.13436)
+- 具身多模态大模型综述 (2502.15336)
+
+**应用论文 (Application 2025):**
+- DeepVerse: 4D自回归视频生成世界模型 (2506.01103)
+- MIDAS: 多模态交互数字人合成 (2508.19320)
+- Gemini Robotics: AI进入物理世界 (2503.20020)
+- 具身AI智能体: 世界建模 (2506.22355)
+
+**技术论文 (Technical 2025):**
+- 视觉基础模型作为视觉分词器 (2507.08441)
+- 连续视觉自回归生成 (2505.07812)
