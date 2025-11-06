@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第二章: 世界模型的数学框架</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">多模态自回归世界模型教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第一章: 多模态自回归模型基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第二章: 世界模型的数学框架</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第三章: 多模态表示学习</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第四章: 自回归生成机制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第五章: 训练与优化策略</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第六章：ARMOR v0.1 - 非对称协同多模态生成</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第七章: 多模态基础模型 - 视频+IMU+文本融合</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第八章: 机器人世界模型 - 双自回归机制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第九章: 统一多模态架构 - AR vs 扩散vs混合模型</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十章: 视觉自回归模型进展</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十一章: 自动驾驶世界模型 - Wayve GAIA系列深度解析</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十二章: 具身AI与机器人应用</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十三章: 未来发展方向与挑战</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-folder " data-level="0" >
+                        <div class="tree-folder-header">
+                            <span class="tree-arrow">▶</span>
+                            <span class="tree-icon"></span>
+                            <span class="tree-title">papers</span>
+                        </div>
+                        <div class="tree-folder-content">
+                
+                    <div class="tree-item " style="padding-left: 20px;">
+                        <a href="papers/README.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">多模态自回归世界模型教程 - 论文资源</span>
+                        </a>
+                    </div>
+                </div></div></nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="_1">第二章: 世界模型的数学框架</h1>
+<p><em>理论基础：状态空间表示、动态系统建模</em>
+<em>概率图模型：马尔可夫假设、因果推断</em>
+<em>学习算法：最大似然估计、变分推断</em></p>
+<hr />
+<h2 id="_2">开篇导言</h2>
+<p>世界模型(World Models)是多模态自回归系统的理论核心，它试图学习环境的内在动力学规律，从而预测未来状态并指导决策。本章将深入探讨世界模型的数学基础，从状态空间表示到概率图模型，从马尔可夫性质到变分推断算法。</p>
+<p>作为资深工程师和AI科学家，您将通过本章掌握：</p>
+<ul>
+<li>状态空间中的动态系统数学表示</li>
+<li>概率图模型在序贯决策中的应用</li>
+<li>马尔可夫假设的理论意义与实践局限</li>
+<li>变分推断在大规模世界模型训练中的关键作用</li>
+<li>从World Models到Dreamer系列的技术演进路径</li>
+</ul>
+<p><strong>学习目标</strong>：通过本章学习，您将具备设计和分析世界模型架构的理论基础，理解其在具身AI和自动驾驶中的核心作用。</p>
+<hr />
+<h2 id="21">2.1 状态空间表示与动态系统建模</h2>
+<h3 id="211">2.1.1 状态空间的数学定义</h3>
+<p>在世界模型中，环境被抽象为一个动态系统，其演化过程可以用状态空间表示来刻画。设环境在时刻$t$的状态为$s_t \in \mathcal{S}$，其中$\mathcal{S}$是状态空间。</p>
+<p><strong>连续状态空间</strong>：
+当状态为连续变量时，状态空间$\mathcal{S} \subseteq \mathbb{R}^d$是$d$维欧几里得空间的子集：
+$$s_t = \begin{bmatrix} s_t^{(1)} \\ s_t^{(2)} \\ \vdots \\ s_t^{(d)} \end{bmatrix} \in \mathbb{R}^d$$
+例如，在自动驾驶场景中，车辆状态可能包括：
+$$s_t = \begin{bmatrix} x_t \\ y_t \\ \theta_t \\ v_t \\ \omega_t \end{bmatrix}$$
+其中$(x_t, y_t)$是位置坐标，$\theta_t$是朝向角，$v_t$是线速度，$\omega_t$是角速度。</p>
+<p><strong>离散状态空间</strong>：
+对于离散状态，$\mathcal{S} = \{s^{(1)}, s^{(2)}, \ldots, s^{(N)}\}$是有限或可数无限集合。在NLP任务中，状态可能是词汇表中的离散符号：$\mathcal{S} = \{\text{token}_1, \text{token}_2, \ldots, \text{token}_{|\mathcal{V}|}\}$。</p>
+<p><strong>混合状态空间</strong>：
+实际应用中，状态往往包含连续和离散组件：
+$$s_t = (s_t^c, s_t^d), \quad s_t^c \in \mathbb{R}^{d_c}, s_t^d \in \mathcal{D}$$
+其中$\mathcal{D}$是离散符号集合，$d_c$是连续维度。</p>
+<p><strong>具体应用示例</strong>：</p>
+<p><em>自动驾驶车辆状态</em>：</p>
+<div class="codehilite"><pre><span></span><code>连续状态部分 s_t^c:
+  位置: (x, y) ∈ ℝ²
+  朝向: θ ∈ [0, 2π)
+  速度: (vx, vy) ∈ ℝ²
+
+离散状态部分 s_t^d:
+  车道状态: {直行道, 左转道, 右转道}
+  交通信号: {红灯, 绿灯, 黄灯}
+  档位状态: {停车, 前进, 倒退}
+</code></pre></div>
+
+<p><em>机器人抓取任务状态</em>：</p>
+<div class="codehilite"><pre><span></span><code><span class="err">连续状态部分</span><span class="o">:</span>
+<span class="w">  </span><span class="err">机械臂关节角度</span><span class="o">:</span><span class="w"> </span><span class="err">θ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="err">θ</span><span class="mi">1</span><span class="o">,</span><span class="w"> </span><span class="err">θ</span><span class="mi">2</span><span class="o">,</span><span class="w"> </span><span class="o">...,</span><span class="w"> </span><span class="err">θ</span><span class="mi">7</span><span class="o">]</span><span class="w"> </span><span class="err">∈</span><span class="w"> </span><span class="err">ℝ⁷</span>
+<span class="w">  </span><span class="err">末端执行器位姿</span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="o">,</span><span class="w"> </span><span class="n">y</span><span class="o">,</span><span class="w"> </span><span class="n">z</span><span class="o">,</span><span class="w"> </span><span class="n">roll</span><span class="o">,</span><span class="w"> </span><span class="n">pitch</span><span class="o">,</span><span class="w"> </span><span class="n">yaw</span><span class="o">)</span><span class="w"> </span><span class="err">∈</span><span class="w"> </span><span class="err">ℝ⁶</span>
+
+<span class="err">离散状态部分</span><span class="o">:</span>
+<span class="w">  </span><span class="err">抓取状态</span><span class="o">:</span><span class="w"> </span><span class="o">{</span><span class="err">空闲</span><span class="o">,</span><span class="w"> </span><span class="err">接近</span><span class="o">,</span><span class="w"> </span><span class="err">抓取</span><span class="o">,</span><span class="w"> </span><span class="err">持有</span><span class="o">}</span>
+<span class="w">  </span><span class="err">目标类别</span><span class="o">:</span><span class="w"> </span><span class="o">{</span><span class="err">杯子</span><span class="o">,</span><span class="w"> </span><span class="err">笔</span><span class="o">,</span><span class="w"> </span><span class="err">键盘</span><span class="o">,</span><span class="w"> </span><span class="err">鼠标</span><span class="o">,</span><span class="w"> </span><span class="o">...}</span>
+</code></pre></div>
+
+<p><em>多模态对话系统状态</em>：</p>
+<div class="codehilite"><pre><span></span><code><span class="err">连续状态部分</span><span class="o">:</span>
+<span class="w">  </span><span class="err">语义向量</span><span class="o">:</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="err">∈</span><span class="w"> </span><span class="err">ℝᵈ</span><span class="w"> </span><span class="o">(</span><span class="n">BERT</span><span class="o">/</span><span class="n">GPT编码</span><span class="o">)</span>
+<span class="w">  </span><span class="err">情感极性</span><span class="o">:</span><span class="w"> </span><span class="n">sentiment</span><span class="w"> </span><span class="err">∈</span><span class="w"> </span><span class="o">[-</span><span class="mi">1</span><span class="o">,</span><span class="w"> </span><span class="mi">1</span><span class="o">]</span>
+
+<span class="err">离散状态部分</span><span class="o">:</span>
+<span class="w">  </span><span class="err">对话意图</span><span class="o">:</span><span class="w"> </span><span class="o">{</span><span class="err">询问</span><span class="o">,</span><span class="w"> </span><span class="err">请求</span><span class="o">,</span><span class="w"> </span><span class="err">闲聊</span><span class="o">,</span><span class="w"> </span><span class="err">投诉</span><span class="o">}</span>
+<span class="w">  </span><span class="err">当前话题</span><span class="o">:</span><span class="w"> </span><span class="o">{</span><span class="err">技术支持</span><span class="o">,</span><span class="w"> </span><span class="err">产品咨询</span><span class="o">,</span><span class="w"> </span><span class="err">售后服务</span><span class="o">}</span>
+</code></pre></div>
+
+<p><strong>状态空间的几何结构</strong>：
+不同类型的状态空间具有不同的几何性质，选择合适的几何结构对建模精度至关重要：</p>
+<div class="codehilite"><pre><span></span><code>状态空间几何结构层次：
+
+欧几里得空间 ℝ^d
+├── 平移不变性: ‖s1 - s2‖ = ‖(s1+v) - (s2+v)‖
+├── 旋转不变性: ‖Rs1 - Rs2‖ = ‖s1 - s2‖
+└── 应用: 位置、速度、加速度等物理量
+
+流形空间 M
+├── SO(3)旋转群: 3D朝向表示，避免万向锁
+├── SE(3)刚体运动群: 位置+朝向联合表示
+├── S^(n-1)球面: 方向向量归一化约束
+└── 应用: 机器人姿态、相机朝向、分子构象
+
+概率单纯形 Δ^(n-1)
+├── 约束: Σᵢsᵢ = 1, sᵢ ≥ 0
+├── 几何: 凸集，Fisher信息度量
+└── 应用: 注意力权重、类别概率分布
+
+拓扑空间
+├── 连通性: 状态间可达性分析
+├── 紧致性: 有界闭集，保证收敛性
+└── 应用: 策略空间、约束优化
+</code></pre></div>
+
+<ul>
+<li>
+<p><strong>欧几里得空间</strong> $\mathbb{R}^d$：具有平移不变性，距离度量简单，适合位置、速度等连续物理量</p>
+</li>
+<li>
+<p><strong>流形空间</strong> $\mathcal{M}$：如$SO(3)$旋转群，避免万向锁问题，适合表示朝向、姿态
+$$SO(3) = \{R \in \mathbb{R}^{3 \times 3} : RR^T = I, \det(R) = 1\}$$</p>
+</li>
+<li>
+<p><strong>概率单纯形</strong> $\Delta^{n-1}$：满足$\sum_i s_i = 1, s_i \geq 0$，自然表示概率分布状态</p>
+</li>
+<li>
+<p><strong>拓扑空间</strong>：考虑连通性、紧致性等拓扑性质，对策略学习的收敛性分析重要</p>
+</li>
+</ul>
+<p><strong>几何结构选择的工程考虑</strong>：</p>
+<ul>
+<li><strong>计算复杂度</strong>：欧几里得运算最简单，流形运算需要指数映射</li>
+<li><strong>数值稳定性</strong>：概率单纯形需要数值稳定的softmax运算</li>
+<li><strong>物理约束</strong>：SO(3)自然满足旋转约束，无需额外投影</li>
+<li><strong>优化友好性</strong>：凸空间便于梯度优化，非凸流形需要黎曼优化</li>
+</ul>
+<h3 id="212">2.1.2 动态系统的转移函数</h3>
+<p>环境的演化规律由状态转移函数$f$描述：
+$$s_{t+1} = f(s_t, a_t, \omega_t)$$
+其中：</p>
+<ul>
+<li>$a_t \in \mathcal{A}$是智能体的行动</li>
+<li>$\omega_t$是系统噪声，通常假设$\omega_t \sim \mathcal{N}(0, Q)$</li>
+</ul>
+<p><strong>确定性动态系统</strong>：
+当系统噪声可忽略时，转移函数变为确定性映射：
+$$s_{t+1} = f(s_t, a_t)$$
+经典例子包括：</p>
+<ul>
+<li><strong>倒立摆系统</strong>：$\ddot{\theta} = \frac{g\sin\theta - a\cos\theta}{l}$</li>
+<li><strong>Lorenz混沌系统</strong>：$\dot{x} = \sigma(y-x), \dot{y} = x(\rho-z)-y, \dot{z} = xy-\beta z$</li>
+</ul>
+<p><strong>随机动态系统</strong>：
+考虑系统不确定性，转移概率分布为：
+$$p(s_{t+1} | s_t, a_t) = \mathcal{N}(f(s_t, a_t), Q)$$
+<strong>非高斯噪声模型</strong>：
+实际系统中，噪声往往偏离高斯假设，需要更精细的建模：</p>
+<div class="codehilite"><pre><span></span><code><span class="err">噪声分布类型与应用场景</span><span class="o">:</span>
+
+<span class="err">高斯混合分布</span><span class="w"> </span><span class="o">(</span><span class="err">多峰</span><span class="o">)</span>
+<span class="w">  </span><span class="n">p</span><span class="o">(</span><span class="err">ω</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">Σₖ</span><span class="w"> </span><span class="err">πₖ</span><span class="w"> </span><span class="n">N</span><span class="o">(</span><span class="err">μₖ</span><span class="o">,</span><span class="w"> </span><span class="err">Σₖ</span><span class="o">)</span>
+<span class="w">  </span><span class="err">├──</span><span class="w"> </span><span class="err">应用</span><span class="o">:</span><span class="w"> </span><span class="err">多模态传感器融合</span>
+<span class="w">  </span><span class="err">├──</span><span class="w"> </span><span class="err">场景</span><span class="o">:</span><span class="w"> </span><span class="n">GPS信号在城市峡谷中的多路径效应</span>
+<span class="w">  </span><span class="err">└──</span><span class="w"> </span><span class="err">特点</span><span class="o">:</span><span class="w"> </span><span class="err">不确定性具有多个置信区域</span>
+
+<span class="n">Student</span><span class="o">-</span><span class="n">t分布</span><span class="w"> </span><span class="o">(</span><span class="err">重尾</span><span class="o">)</span>
+<span class="w">  </span><span class="n">p</span><span class="o">(</span><span class="err">ω</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t_ν</span><span class="o">(</span><span class="mi">0</span><span class="o">,</span><span class="w"> </span><span class="err">Σ</span><span class="o">)</span>
+<span class="w">  </span><span class="err">├──</span><span class="w"> </span><span class="err">应用</span><span class="o">:</span><span class="w"> </span><span class="err">异常值鲁棒的状态估计</span>
+<span class="w">  </span><span class="err">├──</span><span class="w"> </span><span class="err">场景</span><span class="o">:</span><span class="w"> </span><span class="err">激光雷达在雨雾天气的测距误差</span>
+<span class="w">  </span><span class="err">└──</span><span class="w"> </span><span class="err">特点</span><span class="o">:</span><span class="w"> </span><span class="err">比高斯分布有更厚的尾部</span>
+
+<span class="err">跳跃扩散过程</span>
+<span class="w">  </span><span class="n">ds_t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="o">(</span><span class="n">s_t</span><span class="o">,</span><span class="w"> </span><span class="n">a_t</span><span class="o">)</span><span class="n">dt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="err">σ</span><span class="w"> </span><span class="n">dW_t</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="n">dN_t</span>
+<span class="w">  </span><span class="err">├──</span><span class="w"> </span><span class="err">应用</span><span class="o">:</span><span class="w"> </span><span class="err">金融市场、生物系统建模</span>
+<span class="w">  </span><span class="err">├──</span><span class="w"> </span><span class="err">场景</span><span class="o">:</span><span class="w"> </span><span class="err">股价突然跳跃、基因表达爆发</span>
+<span class="w">  </span><span class="err">└──</span><span class="w"> </span><span class="err">特点</span><span class="o">:</span><span class="w"> </span><span class="err">连续演化中的突发事件</span>
+</code></pre></div>
+
+<p><strong>具体工程实例</strong>：</p>
+<p><em>自动驾驶中的多峰噪声</em>：
+$$p(\omega_{\text{GPS}}) = 0.7\mathcal{N}(0, \sigma_1^2) + 0.3\mathcal{N}(\mu_{\text{bias}}, \sigma_2^2)$$
+其中第一项是正常GPS信号，第二项是多路径反射造成的偏置。</p>
+<p><em>机器人视觉的重尾噪声</em>：
+$$p(\omega_{\text{vision}}) = t_3(0, \sigma^2 I)$$
+自由度$\nu=3$的t分布能更好处理光照突变、遮挡等异常情况。</p>
+<p><em>股票交易机器人的跳跃扩散</em>：
+$$d\text{price}_t = \mu \text{price}_t dt + \sigma \text{price}_t dW_t + \text{price}_t J_t dN_t$$
+其中$J_t$是跳跃幅度，$N_t$是强度为$\lambda$的泊松过程，模拟突发新闻对价格的冲击。</p>
+<p><strong>函数逼近与神经网络</strong>：
+对于复杂的非线性转移函数，使用神经网络逼近：
+$$f_\theta(s_t, a_t) = \text{NN}_\theta(s_t, a_t)$$
+常见架构及其适用场景：</p>
+<div class="codehilite"><pre><span></span><code><span class="err">神经网络架构选择指南</span><span class="o">:</span>
+
+<span class="err">多层感知机</span><span class="w"> </span><span class="o">(</span><span class="n">MLP</span><span class="o">)</span>
+<span class="w">  </span><span class="n">f</span><span class="o">(</span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">W_L</span><span class="w"> </span><span class="err">σ</span><span class="o">(</span><span class="n">W_</span><span class="o">{</span><span class="n">L</span><span class="o">-</span><span class="mi">1</span><span class="o">}</span><span class="w"> </span><span class="err">σ</span><span class="o">(</span><span class="err">···</span><span class="n">W_1</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b_1</span><span class="o">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b_</span><span class="o">{</span><span class="n">L</span><span class="o">-</span><span class="mi">1</span><span class="o">})</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b_L</span>
+<span class="w">  </span><span class="err">├──</span><span class="w"> </span><span class="err">优点</span><span class="o">:</span><span class="w"> </span><span class="err">通用逼近能力，计算高效</span>
+<span class="w">  </span><span class="err">├──</span><span class="w"> </span><span class="err">适用</span><span class="o">:</span><span class="w"> </span><span class="err">低维状态空间，即时决策系统</span>
+<span class="w">  </span><span class="err">└──</span><span class="w"> </span><span class="err">场景</span><span class="o">:</span><span class="w"> </span><span class="err">倒立摆控制、简单导航</span>
+
+<span class="err">循环神经网络</span><span class="w"> </span><span class="o">(</span><span class="n">RNN</span><span class="sr">/LSTM/</span><span class="n">GRU</span><span class="o">)</span>
+<span class="w">  </span><span class="n">h_t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="o">(</span><span class="n">h_</span><span class="o">{</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">},</span><span class="w"> </span><span class="n">s_t</span><span class="o">,</span><span class="w"> </span><span class="n">a_</span><span class="o">{</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">})</span>
+<span class="w">  </span><span class="err">├──</span><span class="w"> </span><span class="err">优点</span><span class="o">:</span><span class="w"> </span><span class="err">自然处理时序依赖，内存高效</span>
+<span class="w">  </span><span class="err">├──</span><span class="w"> </span><span class="err">适用</span><span class="o">:</span><span class="w"> </span><span class="err">部分可观测环境，需要记忆</span>
+<span class="w">  </span><span class="err">└──</span><span class="w"> </span><span class="err">场景</span><span class="o">:</span><span class="w"> </span><span class="err">语音识别、机器翻译</span>
+
+<span class="n">Transformer架构</span>
+<span class="w">  </span><span class="n">Attention</span><span class="o">(</span><span class="n">Q</span><span class="o">,</span><span class="n">K</span><span class="o">,</span><span class="n">V</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">softmax</span><span class="o">(</span><span class="n">QK</span><span class="o">^</span><span class="n">T</span><span class="o">/</span><span class="err">√</span><span class="n">d</span><span class="o">)</span><span class="n">V</span>
+<span class="w">  </span><span class="err">├──</span><span class="w"> </span><span class="err">优点</span><span class="o">:</span><span class="w"> </span><span class="err">长程依赖，并行训练</span>
+<span class="w">  </span><span class="err">├──</span><span class="w"> </span><span class="err">适用</span><span class="o">:</span><span class="w"> </span><span class="err">复杂序列建模，多模态融合</span>
+<span class="w">  </span><span class="err">└──</span><span class="w"> </span><span class="err">场景</span><span class="o">:</span><span class="w"> </span><span class="err">视觉</span><span class="o">-</span><span class="err">语言导航，多轮对话</span>
+
+<span class="err">图神经网络</span><span class="w"> </span><span class="o">(</span><span class="n">GNN</span><span class="o">)</span>
+<span class="w">  </span><span class="n">h_v</span><span class="o">^{(</span><span class="n">l</span><span class="o">+</span><span class="mi">1</span><span class="o">)}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">σ</span><span class="o">(</span><span class="n">W</span><span class="err">·</span><span class="n">AGG</span><span class="o">({</span><span class="n">h_u</span><span class="o">^{(</span><span class="n">l</span><span class="o">)}:</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="err">∈</span><span class="w"> </span><span class="n">N</span><span class="o">(</span><span class="n">v</span><span class="o">)}))</span>
+<span class="w">  </span><span class="err">├──</span><span class="w"> </span><span class="err">优点</span><span class="o">:</span><span class="w"> </span><span class="err">处理关系结构，置换不变</span>
+<span class="w">  </span><span class="err">├──</span><span class="w"> </span><span class="err">适用</span><span class="o">:</span><span class="w"> </span><span class="err">社交网络，分子动力学</span>
+<span class="w">  </span><span class="err">└──</span><span class="w"> </span><span class="err">场景</span><span class="o">:</span><span class="w"> </span><span class="err">多智能体协调，蛋白质折叠</span>
+</code></pre></div>
+
+<p><strong>架构设计的工程权衡</strong>：</p>
+<p><em>计算复杂度分析</em>：</p>
+<ul>
+<li>MLP: $O(d^2 L)$ 其中$d$是隐藏维度，$L$是层数</li>
+<li>RNN: $O(d^2 T)$ 其中$T$是序列长度，无法并行</li>
+<li>Transformer: $O(T^2 d)$ 注意力的二次复杂度</li>
+<li>GNN: $O(|E|d)$ 其中$|E|$是图的边数</li>
+</ul>
+<p><em>内存占用对比</em>：</p>
+<ul>
+<li>MLP: 最省内存，只存储当前状态</li>
+<li>RNN: 线性内存增长$O(T \cdot d)$</li>
+<li>Transformer: 需缓存所有历史$O(T^2)$</li>
+<li>GNN: 取决于图的稠密程度</li>
+</ul>
+<p><strong>Lipschitz连续性与稳定性</strong>：
+为保证数值稳定性，要求转移函数满足Lipschitz条件：
+$$|f(s_1, a) - f(s_2, a)| \leq L |s_1 - s_2|$$
+其中$L$是Lipschitz常数。这保证了相似状态产生相似的未来状态。</p>
+<h3 id="213">2.1.3 观测模型与部分可观测性</h3>
+<p>在多模态系统中，状态往往不能直接观测，而是通过多种传感器获得观测信号。每种传感器具有不同的观测特性、噪声模式和时间同步要求：</p>
+<div class="codehilite"><pre><span></span><code>多模态观测系统架构：
+                     真实状态 s_t
+                          |
+        ┌─────────────────┼─────────────────┐
+        ▼                 ▼                 ▼
+   视觉传感器         音频传感器        惯性传感器
+   ┌─────────┐       ┌─────────┐       ┌─────────┐
+   │RGB相机   │       │麦克风阵列│       │IMU/GPS  │
+   │深度相机  │       │声纳设备 │       │激光雷达  │
+   │热成像仪  │       │超声波   │       │磁力计   │
+   └─────────┘       └─────────┘       └─────────┘
+        |                 |                 |
+        ▼                 ▼                 ▼
+    o_t^v ∈ ℝ^(H×W×C)  o_t^a ∈ ℝ^(F×T)  o_t^i ∈ ℝ^6
+   高维度图像数据       时频域音频        低维度精确
+   低噪声但计算重      中等维度          高采样率
+
+        |                 |                 |
+        └─────────────────┼─────────────────┘
+                          ▼
+                    传感器融合模块
+                   h_fusion(o_t^v, o_t^a, o_t^i)
+                          |
+                          ▼
+                    状态估计 ŝ_t
+</code></pre></div>
+
+<p><strong>传感器特性对比表</strong>：</p>
+<p>| 传感器类型 | 维度 | 频率 | 精度 | 延迟 | 环境依赖 | 典型应用 |</p>
+<table>
+<thead>
+<tr>
+<th>传感器类型</th>
+<th>维度</th>
+<th>频率</th>
+<th>精度</th>
+<th>延迟</th>
+<th>环境依赖</th>
+<th>典型应用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RGB相机</td>
+<td>高(~10^6)</td>
+<td>30-60Hz</td>
+<td>中等</td>
+<td>中等</td>
+<td>光照敏感</td>
+<td>目标检测</td>
+</tr>
+<tr>
+<td>深度相机</td>
+<td>高(~10^5)</td>
+<td>30Hz</td>
+<td>高</td>
+<td>中等</td>
+<td>距离限制</td>
+<td>SLAM</td>
+</tr>
+<tr>
+<td>激光雷达</td>
+<td>中(~10^4)</td>
+<td>10-20Hz</td>
+<td>极高</td>
+<td>低</td>
+<td>天气敏感</td>
+<td>建图定位</td>
+</tr>
+<tr>
+<td>IMU</td>
+<td>低(6-9)</td>
+<td>100-1000Hz</td>
+<td>高</td>
+<td>极低</td>
+<td>温度漂移</td>
+<td>姿态估计</td>
+</tr>
+<tr>
+<td>GPS</td>
+<td>低(3)</td>
+<td>1-10Hz</td>
+<td>中等</td>
+<td>高</td>
+<td>遮挡敏感</td>
+<td>全局定位</td>
+</tr>
+<tr>
+<td>麦克风</td>
+<td>中(~10^3)</td>
+<td>44kHz</td>
+<td>高</td>
+<td>低</td>
+<td>噪声敏感</td>
+<td>语音识别</td>
+</tr>
+</tbody>
+</table>
+<p><strong>多模态观测方程</strong>：
+$$o_t = \begin{bmatrix} o_t^v \\ o_t^a \\ o_t^h \\ o_t^l \\ o_t^i \end{bmatrix} = \begin{bmatrix} h_v(s_t) \\ h_a(s_t) \\ h_h(s_t) \\ h_l(s_t) \\ h_i(s_t) \end{bmatrix} + \begin{bmatrix} \varepsilon_v \\ \varepsilon_a \\ \varepsilon_h \\ \varepsilon_l \\ \varepsilon_i \end{bmatrix}$$
+其中$\varepsilon_i$表示第$i$种模态的观测噪声。</p>
+<p><strong>观测函数的非线性特征</strong>：
+每种模态的观测函数具有不同的非线性特征：</p>
+<ul>
+<li>
+<p><strong>视觉观测</strong>：透视投影、光照变化、遮挡
+$$h_v(s_t) = \Pi(\mathcal{R}(s_t, I_{\text{ambient}}))$$
+其中$\Pi$是透视投影，$\mathcal{R}$是渲染函数</p>
+</li>
+<li>
+<p><strong>音频观测</strong>：声学传播、多普勒效应、混响
+$$h_a(s_t) = \mathcal{F}^{-1}(\mathcal{F}(s_{\text{source}}) \cdot H_{\text{room}}(\omega))$$
+其中$H_{\text{room}}$是房间脉冲响应</p>
+</li>
+<li>
+<p><strong>IMU观测</strong>：重力投影、科里奥利力
+$$h_i(s_t) = R_t g + a_t + b_{\text{gyro}} + \varepsilon_{\text{imu}}$$
+其中$R_t$是旋转矩阵，$g$是重力向量</p>
+</li>
+</ul>
+<p><strong>部分可观测性的信息论分析</strong>：
+定义观测的信息增益：
+$$I(s_t; o_t) = H(s_t) - H(s_t | o_t)$$
+其中$H(s_t)$是状态的先验熵，$H(s_t | o_t)$是后验熵。完全可观测时$H(s_t | o_t) = 0$。</p>
+<p><strong>时间同步与传感器融合挑战</strong>：</p>
+<p>不同传感器具有不同的采样率、延迟特性，需要精确的时间对齐：</p>
+<div class="codehilite"><pre><span></span><code>时间同步挑战示例：
+时间轴:  t₀    t₁    t₂    t₃    t₄    t₅
+相机:    |---- 33ms ----|---- 33ms ----|  (30FPS)
+IMU:     |5ms|5ms|5ms|5ms|5ms|5ms|5ms|  (200Hz)
+GPS:     |------- 100ms -------|-------  (10Hz)
+激光雷达: |---- 50ms ----|---- 50ms ----|  (20Hz)
+
+问题: 如何将不同时刻的观测融合得到t时刻的状态估计？
+</code></pre></div>
+
+<p><strong>传感器融合的三种策略</strong>：</p>
+<p><em>1. 早期融合(Early Fusion)</em>：
+$$\tilde{o}_t = \text{Interpolate}([o_t^v, o_t^a, o_t^i]), \quad \hat{s}_t = f_{fusion}(\tilde{o}_t)$$</p>
+<ul>
+<li>优点：简单直观，计算效率高</li>
+<li>缺点：丢失模态特定信息，插值误差</li>
+</ul>
+<p><em>2. 晚期融合(Late Fusion)</em>：
+$$\hat{s}_t^v = f_v(o_t^v), \hat{s}_t^a = f_a(o_t^a), \hat{s}_t^i = f_i(o_t^i)$$
+$$\hat{s}_t = \text{Weighted_Average}([\hat{s}_t^v, \hat{s}_t^a, \hat{s}_t^i], w)$$</p>
+<ul>
+<li>优点：保留模态特异性，可解释性好</li>
+<li>缺点：忽略模态间交互，权重设计困难</li>
+</ul>
+<p><em>3. 混合融合(Hybrid Fusion)</em>：
+$$h_t^{shared} = \text{CrossAttention}([h_t^v, h_t^a, h_t^i])$$
+$$\hat{s}_t = \text{MLP}([h_t^{shared}, h_t^v, h_t^a, h_t^i])$$</p>
+<ul>
+<li>优点：兼顾交互和特异性，表达能力强</li>
+<li>缺点：计算复杂度高，训练困难</li>
+</ul>
+<p><strong>多模态融合的互信息</strong>：
+不同模态间的冗余信息可用互信息量化：
+$$I(o_t^i; o_t^j | s_t) = \iint p(o_t^i, o_t^j | s_t) \log \frac{p(o_t^i, o_t^j | s_t)}{p(o_t^i | s_t)p(o_t^j | s_t)} do_t^i do_t^j$$
+当$I(o_t^i; o_t^j | s_t) = 0$时，两模态条件独立。</p>
+<p><strong>实际融合案例分析</strong>：</p>
+<p><em>自动驾驶的传感器融合</em>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 伪代码示例</span>
+<span class="k">def</span> <span class="nf">autonomous_driving_fusion</span><span class="p">(</span><span class="n">camera</span><span class="p">,</span> <span class="n">lidar</span><span class="p">,</span> <span class="n">radar</span><span class="p">,</span> <span class="n">gps</span><span class="p">,</span> <span class="n">imu</span><span class="p">):</span>
+    <span class="c1"># 时间对齐</span>
+    <span class="n">timestamp</span> <span class="o">=</span> <span class="n">get_reference_time</span><span class="p">()</span>
+    <span class="n">camera_aligned</span> <span class="o">=</span> <span class="n">temporal_interpolate</span><span class="p">(</span><span class="n">camera</span><span class="p">,</span> <span class="n">timestamp</span><span class="p">)</span>
+    <span class="n">lidar_aligned</span> <span class="o">=</span> <span class="n">temporal_interpolate</span><span class="p">(</span><span class="n">lidar</span><span class="p">,</span> <span class="n">timestamp</span><span class="p">)</span>
+
+    <span class="c1"># 空间校准</span>
+    <span class="n">lidar_to_camera</span> <span class="o">=</span> <span class="n">apply_extrinsic_calibration</span><span class="p">(</span><span class="n">lidar_aligned</span><span class="p">)</span>
+
+    <span class="c1"># 特征提取</span>
+    <span class="n">visual_features</span> <span class="o">=</span> <span class="n">cnn_backbone</span><span class="p">(</span><span class="n">camera_aligned</span><span class="p">)</span>
+    <span class="n">point_features</span> <span class="o">=</span> <span class="n">pointnet</span><span class="p">(</span><span class="n">lidar_to_camera</span><span class="p">)</span>
+    <span class="n">motion_features</span> <span class="o">=</span> <span class="n">integrate_imu</span><span class="p">(</span><span class="n">imu</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+
+    <span class="c1"># 多尺度融合</span>
+    <span class="n">fused_features</span> <span class="o">=</span> <span class="n">cross_attention</span><span class="p">([</span><span class="n">visual_features</span><span class="p">,</span> <span class="n">point_features</span><span class="p">])</span>
+    <span class="n">state_estimate</span> <span class="o">=</span> <span class="n">kalman_update</span><span class="p">(</span><span class="n">motion_features</span><span class="p">,</span> <span class="n">fused_features</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">state_estimate</span>
+</code></pre></div>
+
+<p><em>机器人抓取的多模态感知</em>：</p>
+<ul>
+<li><strong>视觉</strong>: 物体检测、位姿估计、遮挡推理</li>
+<li><strong>触觉</strong>: 接触力反馈、表面纹理、滑移检测</li>
+<li><strong>听觉</strong>: 碰撞声音、材质识别、抓取成功判断</li>
+<li><strong>本体感觉</strong>: 关节角度、扭矩反馈、碰撞检测</li>
+</ul>
+<h3 id="214">2.1.4 线性动态系统的解析解</h3>
+<p>对于线性时不变(LTI)系统：
+$$\begin{align}
+s_{t+1} &amp;= As_t + Ba_t + \omega_t \\
+o_t &amp;= Cs_t + \nu_t
+\end{align}$$
+其中$A \in \mathbb{R}^{d \times d}$是状态转移矩阵，$B \in \mathbb{R}^{d \times p}$是控制矩阵，$C \in \mathbb{R}^{m \times d}$是观测矩阵。</p>
+<p><strong>系统状态的解析解</strong>：
+给定初始状态$s_0$和控制序列$\{a_0, a_1, \ldots, a_{t-1}\}$，状态的显式解为：
+$$s_t = A^t s_0 + \sum_{\tau=0}^{t-1} A^{t-1-\tau} Ba_\tau + \sum_{\tau=0}^{t-1} A^{t-1-\tau} \omega_\tau$$
+<strong>系统稳定性分析</strong>：
+系统稳定当且仅当矩阵$A$的所有特征值的模长小于1：
+$$|\lambda_i(A)| &lt; 1, \quad \forall i = 1, 2, \ldots, d$$
+<strong>Lyapunov稳定性判据</strong>：
+系统渐近稳定当且仅当存在正定矩阵$P \succ 0$使得：
+$$A^T P A - P \prec 0$$
+这等价于离散Lyapunov方程：$A^T P A - P = -Q$有唯一正定解，其中$Q \succ 0$。</p>
+<p><strong>可控性与可观测性</strong>：</p>
+<ul>
+<li>
+<p><strong>系统可控</strong>：可控性矩阵满秩
+$$\mathcal{C} = [B, AB, A^2B, \ldots, A^{d-1}B], \quad \text{rank}(\mathcal{C}) = d$$</p>
+</li>
+<li>
+<p><strong>系统可观测</strong>：可观测性矩阵满秩
+$$\mathcal{O} = \begin{bmatrix} C \\ CA \\ CA^2 \\ \vdots \\ CA^{d-1} \end{bmatrix}, \quad \text{rank}(\mathcal{O}) = d$$
+<strong>Kalman滤波的最优性</strong>：
+对于线性高斯系统，Kalman滤波给出最小均方误差估计：
+$$\hat{s}_{t|t} = \arg\min_{s_t} \mathbb{E}[|s_t - \hat{s}_t|^2 | o_{0:t}]$$
+预测步骤：
+$$\begin{align}
+\hat{s}_{t|t-1} &amp;= A\hat{s}_{t-1|t-1} + Ba_{t-1} \\
+P_{t|t-1} &amp;= AP_{t-1|t-1}A^T + Q
+\end{align}$$
+更新步骤：
+$$\begin{align}
+K_t &amp;= P_{t|t-1}C^T(CP_{t|t-1}C^T + R)^{-1} \\
+\hat{s}_{t|t} &amp;= \hat{s}_{t|t-1} + K_t(o_t - C\hat{s}_{t|t-1}) \\
+P_{t|t} &amp;= (I - K_tC)P_{t|t-1}
+\end{align}$$
+其中$K_t$是Kalman增益矩阵。</p>
+</li>
+</ul>
+<p><strong>频域分析</strong>：
+LTI系统的传递函数为：
+$$G(z) = C(zI - A)^{-1}B$$
+系统的频率响应特性可通过$z = e^{j\omega}$分析，这对于理解系统的动态特性至关重要。</p>
+<hr />
+<h2 id="22">2.2 概率图模型与马尔可夫性质</h2>
+<h3 id="221">2.2.1 马尔可夫链基础</h3>
+<p>世界模型的核心假设是马尔可夫性质，即未来状态只依赖于当前状态，与历史无关：</p>
+<p><strong>一阶马尔可夫假设</strong>：
+$$p(s_{t+1} | s_t, s_{t-1}, \ldots, s_0) = p(s_{t+1} | s_t)$$
+这个假设大大简化了建模复杂度，使得状态序列形成马尔可夫链。</p>
+<p><strong>高阶马尔可夫链</strong>：
+实际系统可能需要更长的历史依赖，$k$阶马尔可夫链定义为：
+$$p(s_{t+1} | s_t, s_{t-1}, \ldots, s_0) = p(s_{t+1} | s_t, s_{t-1}, \ldots, s_{t-k+1})$$
+通过状态扩充可将高阶链转化为一阶链：
+$$\tilde{s}_t = (s_t, s_{t-1}, \ldots, s_{t-k+1})$$
+<strong>状态转移概率矩阵</strong>：
+对于离散状态空间，转移概率可表示为矩阵$P$：
+$$P_{ij} = p(s_{t+1} = j | s_t = i)$$
+满足随机矩阵性质：$\sum_j P_{ij} = 1$ 和 $P_{ij} \geq 0$</p>
+<p><strong>长期行为与平稳分布</strong>：
+马尔可夫链的长期行为由其平稳分布$\pi$决定：
+$$\pi = \pi P, \quad \sum_i \pi_i = 1$$
+如果链是不可约且非周期的，则存在唯一平稳分布，且：
+$$\lim_{t \to \infty} p(s_t = j | s_0 = i) = \pi_j$$
+<strong>遍历性定理</strong>：
+对于有限状态不可约非周期马尔可夫链，强大数定律给出：
+$$\lim_{T \to \infty} \frac{1}{T} \sum_{t=1}^T \mathbf{1}_{s_t = j} = \pi_j \quad \text{a.s.}$$
+<strong>混合时间</strong>：
+马尔可夫链收敛到平稳分布的速度由混合时间$t_{mix}$刻画：
+$$t_{mix}(\epsilon) = \min\{t : \max_i |p_i^{(t)} - \pi|_{TV} \leq \epsilon\}$$
+其中$|\cdot|_{TV}$是全变差距离。</p>
+<p><strong>连续状态马尔可夫过程</strong>：
+对于连续状态空间，转移概率密度为$p(s_{t+1} | s_t)$，Chapman-Kolmogorov方程：
+$$p(s_{t+n} | s_t) = \int p(s_{t+n} | s_{t+k}) p(s_{t+k} | s_t) ds_{t+k}$$
+对于齐次马尔可夫过程，这简化为：
+$$p_n(s' | s) = \int p_{n-k}(s' | s'') p_k(s'' | s) ds''$$</p>
+<h3 id="222-hmm">2.2.2 隐马尔可夫模型(HMM)扩展</h3>
+<p>在部分可观测环境中，真实状态$s_t$不可直接观测，只能通过观测$o_t$推断状态：</p>
+<div class="codehilite"><pre><span></span><code>HMM图模型结构：
+s_0 → s_1 → s_2 → ... → s_t → s_{t+1} → ...
+ ↓     ↓     ↓           ↓       ↓
+o_0   o_1   o_2   ...   o_t   o_{t+1}   ...
+</code></pre></div>
+
+<p><strong>联合分布分解</strong>：
+$$p(s_{0:T}, o_{0:T}) = p(s_0) \prod_{t=1}^T p(s_t | s_{t-1}) \prod_{t=0}^T p(o_t | s_t)$$
+<strong>前向算法</strong>：
+定义前向变量$\alpha_t(i) = p(o_{0:t}, s_t = i)$，递推关系为：
+$$\alpha_{t+1}(j) = p(o_{t+1} | s_{t+1} = j) \sum_i \alpha_t(i) p(s_{t+1} = j | s_t = i)$$
+观测序列概率：$p(o_{0:T}) = \sum_i \alpha_T(i)$</p>
+<p><strong>后向算法</strong>：
+定义后向变量$\beta_t(i) = p(o_{t+1:T} | s_t = i)$，递推关系为：
+$$\beta_t(i) = \sum_j p(s_{t+1} = j | s_t = i) p(o_{t+1} | s_{t+1} = j) \beta_{t+1}(j)$$
+边界条件：$\beta_T(i) = 1$</p>
+<p><strong>前向-后向算法</strong>：
+结合前向和后向概率计算边际概率：
+$$p(s_t = i | o_{0:T}) = \frac{\alpha_t(i) \beta_t(i)}{p(o_{0:T})}$$
+转移概率的期望：
+$$\xi_t(i,j) = p(s_t = i, s_{t+1} = j | o_{0:T}) = \frac{\alpha_t(i) p(s_{t+1} = j | s_t = i) p(o_{t+1} | s_{t+1} = j) \beta_{t+1}(j)}{p(o_{0:T})}$$
+<strong>维特比算法</strong>：
+寻找最可能的状态序列$\hat{s}_{0:T}$：
+$$\hat{s}_{0:T} = \arg\max_{s_{0:T}} p(s_{0:T} | o_{0:T})$$
+定义维特比变量：$\delta_t(i) = \max_{s_{0:t-1}} p(s_{0:t-1}, s_t = i, o_{0:t})$</p>
+<p>递推公式：
+$$\delta_{t+1}(j) = p(o_{t+1} | s_{t+1} = j) \max_i [\delta_t(i) p(s_{t+1} = j | s_t = i)]$$
+<strong>Baum-Welch算法(EM for HMM)</strong>：
+E步：计算期望充分统计量</p>
+<ul>
+<li>$\gamma_t(i) = p(s_t = i | o_{0:T})$</li>
+<li>$\xi_t(i,j) = p(s_t = i, s_{t+1} = j | o_{0:T})$</li>
+</ul>
+<p>M步：更新参数</p>
+<ul>
+<li>初始概率：$\pi_i = \gamma_0(i)$</li>
+<li>转移概率：$A_{ij} = \frac{\sum_{t=0}^{T-1} \xi_t(i,j)}{\sum_{t=0}^{T-1} \gamma_t(i)}$</li>
+<li>发射概率：$B_{j}(o_k) = \frac{\sum_{t=0}^{T}, o_t=o_k \gamma_t(j)}{\sum_{t=0}^{T} \gamma_t(j)}$</li>
+</ul>
+<p><strong>连续观测HMM</strong>：
+当观测为连续变量时，发射概率通常建模为高斯混合：
+$$p(o_t | s_t = j) = \sum_{m=1}^{M_j} c_{jm} \mathcal{N}(o_t; \mu_{jm}, \Sigma_{jm})$$
+其中$c_{jm}$是混合权重，$\sum_m c_{jm} = 1$。</p>
+<h3 id="223-d-">2.2.3 条件独立性与d-分离</h3>
+<p>在复杂的多模态世界模型中，条件独立性假设至关重要：</p>
+<p><strong>条件独立定义</strong>：
+随机变量$X$和$Y$在给定$Z$条件下独立，记为$X \perp Y | Z$，当且仅当：
+$$p(x, y | z) = p(x | z) p(y | z)$$
+<strong>d-分离准则</strong>：
+在有向无环图(DAG)中，节点集$A$和$B$被节点集$C$ d-分离，当且仅当$C$阻断了$A$和$B$之间的所有路径。</p>
+<p><strong>多模态独立性假设</strong>：
+假设不同模态的观测在给定潜在状态下条件独立：
+$$p(o_t^v, o_t^a, o_t^h, o_t^l | s_t) = p(o_t^v | s_t) p(o_t^a | s_t) p(o_t^h | s_t) p(o_t^l | s_t)$$
+这个假设虽然简化了计算，但可能忽略模态间的交互信息。</p>
+<h3 id="224">2.2.4 因果推断与结构学习</h3>
+<p>世界模型不仅要建模相关性，更要理解因果关系：</p>
+<p><strong>因果图表示</strong>：
+使用有向无环图表示变量间的因果关系，边$A \rightarrow B$表示$A$是$B$的直接原因。</p>
+<p><strong>do-算子与干预</strong>：
+Pearl的do-算子$do(X = x)$表示对变量$X$的外部干预：
+$$p(Y | do(X = x)) \neq p(Y | X = x)$$
+前者是因果效应，后者是条件概率。</p>
+<p><strong>混杂因子控制</strong>：
+在世界模型中，智能体的行动$a_t$是对环境的干预，状态转移概率为：
+$$p(s_{t+1} | do(a_t), s_t) = p(s_{t+1} | a_t, s_t)$$
+当没有隐藏混杂因子时成立。</p>
+<hr />
+<h2 id="23">2.3 学习算法：最大似然估计与变分推断</h2>
+<h3 id="231">2.3.1 最大似然估计基础</h3>
+<p>给定观测序列$\mathcal{D} = \{(o_{0:T}^{(n)}, a_{0:T-1}^{(n)})\}_{n=1}^N$，世界模型的参数$\theta$通过最大化似然函数学习：</p>
+<p><strong>似然函数</strong>：
+$$\mathcal{L}(\theta) = \prod_{n=1}^N p(o_{0:T}^{(n)} | a_{0:T-1}^{(n)}, \theta)$$
+<strong>对数似然</strong>：
+$$\ell(\theta) = \sum_{n=1}^N \log p(o_{0:T}^{(n)} | a_{0:T-1}^{(n)}, \theta)$$
+对于马尔可夫模型，似然函数分解为：
+$$p(o_{0:T} | a_{0:T-1}) = p(o_0) \prod_{t=1}^T \int p(o_t | s_t) p(s_t | s_{t-1}, a_{t-1}) ds_t ds_{t-1}$$
+<strong>EM算法</strong>：
+当存在隐变量(潜在状态)时，使用EM算法迭代优化：</p>
+<p>E步：计算后验分布
+$$Q(\theta | \theta^{(k)}) = \mathbb{E}_{s_{0:T} | o_{0:T}, \theta^{(k)}}[\log p(o_{0:T}, s_{0:T} | \theta)]$$
+M步：最大化期望似然
+$$\theta^{(k+1)} = \arg\max_\theta Q(\theta | \theta^{(k)})$$</p>
+<h3 id="232">2.3.2 变分推断原理</h3>
+<p>对于复杂的世界模型，精确推断通常不可行，需要变分推断近似后验分布。</p>
+<p><strong>变分下界(ELBO)</strong>：
+设$q(s_{0:T})$是真实后验$p(s_{0:T} | o_{0:T})$的变分近似，则：
+$$\log p(o_{0:T}) \geq \mathbb{E}_{q(s_{0:T})}[\log p(o_{0:T}, s_{0:T})] - \mathbb{E}_{q(s_{0:T})}[\log q(s_{0:T})]$$
+即：
+$$\log p(o_{0:T}) \geq \mathcal{L}_{ELBO}[q]$$
+<strong>KL散度分解</strong>：
+$$\log p(o_{0:T}) = \mathcal{L}_{ELBO}[q] + D_{KL}(q(s_{0:T}) | p(s_{0:T} | o_{0:T}))$$
+由于$D_{KL} \geq 0$，ELBO是对数似然的下界。</p>
+<p><strong>平均场变分</strong>：
+假设变分分布具有因式分解形式：
+$$q(s_{0:T}) = \prod_{t=0}^T q_t(s_t)$$
+每个因子的最优解为：
+$$q_t^*(s_t) \propto \exp(\mathbb{E}_{q_{-t}}[\log p(o_{0:T}, s_{0:T})])$$</p>
+<h3 id="233">2.3.3 神经变分推断</h3>
+<p>现代世界模型使用神经网络参数化变分分布：</p>
+<p><strong>变分编码器</strong>：
+$$q_\phi(s_t | o_{0:t}) = \mathcal{N}(\mu_\phi(o_{0:t}), \sigma_\phi^2(o_{0:t}))$$
+其中$\mu_\phi$和$\sigma_\phi$是神经网络输出。</p>
+<p><strong>重参数化技巧</strong>：
+为了反向传播，使用重参数化采样：
+$$s_t = \mu_\phi(o_{0:t}) + \sigma_\phi(o_{0:t}) \odot \epsilon, \quad \epsilon \sim \mathcal{N}(0, I)$$
+<strong>VAE目标函数</strong>：
+$$\mathcal{L}_{VAE} = \mathbb{E}_{q_\phi(s_t | o_t)}[\log p_\theta(o_t | s_t)] - D_{KL}(q_\phi(s_t | o_t) | p(s_t))$$
+第一项是重构损失，第二项是正则化项。</p>
+<h3 id="234">2.3.4 序贯变分推断</h3>
+<p>对于时序数据，使用递归形式的变分推断：</p>
+<p><strong>滤波分布</strong>：
+$$q(s_t | o_{0:t}) = \frac{p(o_t | s_t) \int q(s_{t-1} | o_{0:t-1}) p(s_t | s_{t-1}, a_{t-1}) ds_{t-1}}{p(o_t | o_{0:t-1})}$$
+<strong>平滑分布</strong>：
+后向递归计算全序列条件下的状态分布：
+$$q(s_t | o_{0:T}) \propto q(s_t | o_{0:t}) \int q(s_{t+1} | o_{0:T}) \frac{p(s_{t+1} | s_t, a_t)}{q(s_{t+1} | o_{0:t+1})} ds_{t+1}$$</p>
+<hr />
+<h2 id="_3">本章小结</h2>
+<p>本章建立了世界模型的数学理论框架，核心概念包括：</p>
+<h3 id="_4">关键概念回顾</h3>
+<ol>
+<li><strong>状态空间表示</strong>：连续/离散/混合状态空间的数学描述</li>
+<li><strong>动态系统建模</strong>：确定性与随机转移函数，线性时不变系统</li>
+<li><strong>马尔可夫性质</strong>：简化历史依赖的基础假设</li>
+<li><strong>条件独立性</strong>：多模态观测的分解假设</li>
+<li><strong>因果推断</strong>：区分相关性与因果关系的数学工具</li>
+</ol>
+<h3 id="_5">核心公式汇总</h3>
+<ul>
+<li>状态转移：$p(s_{t+1} | s_t, a_t) = \mathcal{N}(f(s_t, a_t), Q)$</li>
+<li>观测模型：$p(o_t | s_t) = \prod_m p(o_t^m | s_t)$ (模态独立假设)</li>
+<li>变分下界：$\log p(o_{0:T}) \geq \mathcal{L}_{ELBO}[q] = \mathbb{E}_q[\log p(o,s)] - \mathbb{E}_q[\log q(s)]$</li>
+<li>VAE损失：$\mathcal{L} = \mathbb{E}[\log p(o|s)] - D_{KL}(q(s|o) | p(s))$</li>
+</ul>
+<h3 id="_6">技术要点</h3>
+<ul>
+<li>马尔可夫假设简化建模但可能丢失长期依赖</li>
+<li>变分推断在计算效率与精度间权衡</li>
+<li>神经变分推断结合深度学习的表达能力</li>
+<li>多模态融合需要仔细设计条件独立性假设</li>
+</ul>
+<p>这些数学工具为后续章节的多模态表示学习和自回归生成机制奠定了坚实基础。在实际应用中，需要根据具体任务特点选择合适的建模假设和推断算法。</p>
+<hr />
+<p><strong>下一章预告</strong>：<a href="chapter3.html">第三章: 多模态表示学习</a>将探讨如何在统一的语义空间中对齐和融合多种模态信息。</p>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter1.html" class="nav-link prev">← 第一章: 多模态自回归模型基础</a><a href="chapter3.html" class="nav-link next">第三章: 多模态表示学习 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

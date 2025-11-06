@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">多模态自回归世界模型教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第一章: 多模态自回归模型基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第二章: 世界模型的数学框架</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第三章: 多模态表示学习</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第四章: 自回归生成机制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第五章: 训练与优化策略</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第六章：ARMOR v0.1 - 非对称协同多模态生成</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第七章: 多模态基础模型 - 视频+IMU+文本融合</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第八章: 机器人世界模型 - 双自回归机制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第九章: 统一多模态架构 - AR vs 扩散vs混合模型</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十章: 视觉自回归模型进展</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十一章: 自动驾驶世界模型 - Wayve GAIA系列深度解析</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十二章: 具身AI与机器人应用</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十三章: 未来发展方向与挑战</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-folder " data-level="0" >
+                        <div class="tree-folder-header">
+                            <span class="tree-arrow">▶</span>
+                            <span class="tree-icon"></span>
+                            <span class="tree-title">papers</span>
+                        </div>
+                        <div class="tree-folder-content">
+                
+                    <div class="tree-item " style="padding-left: 20px;">
+                        <a href="papers/README.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">多模态自回归世界模型教程 - 论文资源</span>
+                        </a>
+                    </div>
+                </div></div></nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <p>（交流可以用英文，所有文档中文，保留这句）</p>
+<h2 id="_1">项目目标</h2>
+<p>编写一份多模态自回归世界模型的中文教程markdown，要包含大量的习题和参考答案（答案默认折叠）。
+文件组织是 index.md + chapter1.md + ...
+不写代码。提供 rule-of-thumb。</p>
+<h2 id="audience">Audience</h2>
+<p>veteran engineer 和 AI scientist</p>
+<h2 id="_2">章节结构要求</h2>
+<p>每个章节应包含：</p>
+<ol>
+<li><strong>开篇段落</strong>：简要介绍本章内容和学习目标</li>
+<li><strong>文字论述</strong>：以文字论述为主，适当配上ASCII 图说明。数学用 latex。</li>
+<li><strong>本章小结</strong>：总结关键概念和公式</li>
+<li><strong>练习题</strong>：
+   - 每章包含6-8道练习题
+   - 50%基础题（帮助熟悉材料）
+   - 50%挑战题（包括开放性思考题）
+   - 每题提供提示（Hint）
+   - 答案默认折叠，不包含代码</li>
+<li><strong>常见陷阱与错误</strong> (Gotchas)：每章包含该主题的常见错误和调试技巧</li>
+</ol>
+<h2 id="2025">扩展章节规划（基于2025年最新论文）</h2>
+<p>第六章扩展为多个前沿技术章节：</p>
+<ul>
+<li>Chapter 6: ARMOR v0.1 - 非对称协同多模态生成</li>
+<li>Chapter 7: 多模态基础模型 - 视频+IMU+文本融合</li>
+<li>Chapter 8: 机器人世界模型 - 双自回归机制</li>
+<li>Chapter 9: 统一多模态架构 - AR vs 扩散vs混合模型</li>
+<li>Chapter 10: 视觉自回归模型进展</li>
+<li>Chapter 11: 自动驾驶世界模型 - Wayve GAIA系列深度解析</li>
+<li>Chapter 12: 具身AI与机器人应用</li>
+<li>Chapter 13: 未来发展方向与挑战</li>
+</ul>
+<h2 id="_3">论文资源管理</h2>
+<p><strong>重要:</strong> 生成相关章节时，需要参考papers 下已经下载好的论文
+papers
+├── README.md
+├── application
+│   ├── bevworld.pdf
+│   ├── deepverse_2025.pdf
+│   ├── embodied_ai_2025.pdf
+│   ├── gaia1_wayve.pdf
+│   ├── gaia2_wayve_2025.pdf
+│   ├── gemini_robotics_2025.pdf
+│   ├── humanoid_world_model.pdf
+│   ├── midas_2025.pdf
+│   ├── multimodal_llm_driving.pdf
+│   └── muvo.pdf
+├── core
+│   ├── armor_v0.1.pdf
+│   ├── emlm_survey_2025.pdf
+│   ├── multimodal_imu.pdf
+│   ├── unified_multimodal_survey.pdf
+│   ├── unifluid_2025.pdf
+│   ├── vargpt_2025.pdf
+│   ├── world_models_driving_survey.pdf
+│   ├── world_models_survey.pdf
+│   └── worldvla_2025.pdf
+└── technical
+    ├── acdc.pdf
+    ├── continuous_var_2025.pdf
+    ├── multimodal_transformer.pdf
+    ├── vfm_tokenizer_2025.pdf
+    ├── vision_encoder_pretraining.pdf
+    └── visual_autoregressive.pdf</p>
+<h3 id="_4">原有核心论文</h3>
+<ul>
+<li>核心论文：ARMOR v0.1, 多模态基础模型(IMU), 统一多模态综述</li>
+<li>应用论文：MUVO, BEVWorld, 人形机器人世界模型</li>
+<li>技术论文：大规模视觉编码器预训练, ACDC</li>
+</ul>
+<h3 id="2025_1">2025年最新论文（已更新）</h3>
+<p><strong>核心论文 (Core 2025):</strong></p>
+<ul>
+<li>WorldVLA: 自回归动作世界模型 (2506.21539)</li>
+<li>VARGPT: 统一视觉自回归多模态大语言模型 (2501.12327)</li>
+<li>UniFluid: 统一自回归视觉生成与理解 (2503.13436)</li>
+<li>具身多模态大模型综述 (2502.15336)</li>
+</ul>
+<p><strong>应用论文 (Application 2025):</strong></p>
+<ul>
+<li>DeepVerse: 4D自回归视频生成世界模型 (2506.01103)</li>
+<li>MIDAS: 多模态交互数字人合成 (2508.19320)</li>
+<li>Gemini Robotics: AI进入物理世界 (2503.20020)</li>
+<li>具身AI智能体: 世界建模 (2506.22355)</li>
+</ul>
+<p><strong>技术论文 (Technical 2025):</strong></p>
+<ul>
+<li>视觉基础模型作为视觉分词器 (2507.08441)</li>
+<li>连续视觉自回归生成 (2505.07812)</li>
+</ul>
+<h3 id="wayve-gaia">Wayve GAIA系列论文（自动驾驶前沿）</h3>
+<p><strong>GAIA系列核心论文:</strong></p>
+<ul>
+<li>GAIA-1: 自动驾驶生成式世界模型 (2309.17080)</li>
+<li>GAIA-2: 可控多视角生成式世界模型 (2503.20523)</li>
+<li>自动驾驶世界模型综述 (2403.02622)</li>
+<li>多模态LLM作为驾驶世界模型 (2405.05956)</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter13.html" class="nav-link prev">← 第十三章: 未来发展方向与挑战</a><a href="papers/README.html" class="nav-link next">多模态自回归世界模型教程 - 论文资源 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
